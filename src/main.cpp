@@ -18,7 +18,7 @@
 
 //=================================================================================
 
-#define SERIAL_BAUDRATE       115200  // all the new boards can handle this speed
+#define SERIAL_BAUDRATE       921600  // all the new boards can handle this speed
 #define FORCE_CENTER_UPDATE_DELAY 250   // 0.25 seconds -- only force center updates every y secs (prevent overrun)
 
 //=================================================================================
@@ -46,8 +46,8 @@ Bank<16> bankChannel; // Banking allows for runtime channel changes. This sample
 Bankable::PBPotentiometer potPB {{bankChannel, BankType::ChangeChannel}, pinPB, Channel_1}; // pitch bend
 
 //This sets the filtering, which Control Surface uses to smooth out some of the data
-//On my board, it provides 13 bit numbers on the analogRead and I want it to work with 14 bit numbers.
-FilteredAnalog<13, 14, uint32_t, uint32_t> filterPB = pinPB;
+//On my board, it provides 12 bit numbers on the analogRead and I want it to work with 14 bit numbers.
+FilteredAnalog<12, 14, uint32_t, uint32_t> filterPB = pinPB;
 
 //=================================================================================
 
@@ -110,7 +110,7 @@ void calibrateCenterAndDeadzone() {
   
   //IMPORTANT: As the Calibration has been called AFTER CONTROL SURFACE
   //           the values returned by analogRead will be the FILTERS range.
-  //           We get 13 bit (0 to 8192) values!
+  //           We get 12 bit (0 to 4095) values!
 
   Serial.println("Calibrating Center and Deadzones...");
   Serial.println("Please Wait...Do Not Touch Stick!");
@@ -157,8 +157,8 @@ void calibrateCenterAndDeadzone() {
 
 void adjustPB() {
 
-  //The 13 bit getValue is used only for the continous send on low and high. Otherwise, not needed.
-  uint32_t pbGetValue = potPB.getValue(); // This is a 13 bit value (0 to 8192)
+  //The 12 bit getValue is used only for the continous send on low and high. Otherwise, not needed.
+  uint32_t pbGetValue = potPB.getValue(); // This is a 12 bit value (0 to 4095)
 
   //We need to use the 14 bit full value provided by getRawValue to do the deadzone magic.
   uint32_t pbGetRawValue = potPB.getRawValue(); // This is a 14 bit value (0 to 16383)
@@ -188,7 +188,7 @@ void adjustPB() {
 
 void debugPrint() {
   //Optional -- if you want to check on what analogRead is really providing
-  //The resolution (7, 10, 13, 14, 16) will depend on your MCUs ADC
+  //The resolution (7, 10, 12, 14, 16) will depend on your MCUs ADC
   //Serial.print("AR: ");
   //Serial.print(analogRead(pinPB)); Serial.print("\t");
   Serial.print("CS: "); // Channel Shift (channel # - 1)
@@ -199,7 +199,7 @@ void debugPrint() {
   Serial.print(PBmaximumValue); Serial.print(" ");
   Serial.print(PBmaximumValue-PBminimumValue); Serial.print(" ");
   Serial.print(PBdeadzone); Serial.print(" ");
-  Serial.print("PB OffCenter/Raw(14bit)/Val(13bit): ");
+  Serial.print("PB OffCenter/Raw(14bit)/Val(12bit): ");
   Serial.print(PBwasOffCenter); Serial.print("\t");
   Serial.print(potPB.getRawValue());  Serial.print("\t");
   Serial.print(potPB.getValue()); Serial.print("\t");
