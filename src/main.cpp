@@ -23,7 +23,7 @@
 
 //=================================================================================
 
-pin_t pinPB = A1; // yours is 15
+pin_t pinPB = A0; // yours is 15
 int channelShift = 0; // 0 based, so 0 = midi channel 1
 
 //=================================================================================
@@ -55,8 +55,8 @@ FilteredAnalog<12, 14, uint32_t, uint32_t> filterPB = pinPB;
 
 double PBwiggle = 0.050;
 double PBdeadzoneMultiplier = 2.50;
-double PBdeadzoneMinimum = 250;
-double PBdeadzoneMaximum = 500;
+double PBdeadzoneMinimum = 387;
+double PBdeadzoneMaximum = 539;
 double PBdeadzoneLowerShift = 0; 
 double PBdeadzoneUpperShift = 0;
 
@@ -189,8 +189,8 @@ void adjustPB() {
 void debugPrint() {
   //Optional -- if you want to check on what analogRead is really providing
   //The resolution (7, 10, 12, 14, 16) will depend on your MCUs ADC
-  //Serial.print("AR: ");
-  //Serial.print(analogRead(pinPB)); Serial.print("\t");
+  Serial.print("AR: ");
+  Serial.print(analogRead(pinPB)); Serial.print("\t");
   Serial.print("CS: "); // Channel Shift (channel # - 1)
   Serial.print(channelShift); Serial.print("\t");
   Serial.print("PB Min/Cen/Max/Range/DZ: ");
