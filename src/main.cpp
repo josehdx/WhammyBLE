@@ -11,15 +11,13 @@
 
 //=================================================================================
 
-#include <Control_Surface.h> // I have the 2.0.0 installed -- I'm not currently using 2.1.0
-
 #include <Arduino.h>
-
+#include <Control_Surface.h> // I have the 2.0.0 installed -- I'm not currently using 2.1.0
 #include <AH/Hardware/MultiPurposeButton.hpp>
 
 //=================================================================================
 
-#define SERIAL_BAUDRATE       921600  // all the new boards can handle this speed
+#define SERIAL_BAUDRATE       115200  // all the new boards can handle this speed
 #define FORCE_CENTER_UPDATE_DELAY 250   // 0.25 seconds -- only force center updates every y secs (prevent overrun)
 
 //=================================================================================
